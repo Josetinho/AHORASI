@@ -1,0 +1,58 @@
+Date : 2025-09-02 08:17:52
+Directory : d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend
+Total : 26 files,  5469 codes, 153 comments, 266 blanks, all 5888 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| JSON       |          3 |      3,885 |          0 |          3 |      3,888 |
+| JavaScript |         22 |      1,582 |        153 |        263 |      1,998 |
+| Properties |          1 |          2 |          0 |          0 |          2 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                              | files      | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                 |         26 |      5,469 |        153 |        266 |      5,888 |
+| . (Files)                                                                         |          5 |      3,916 |          5 |         14 |      3,935 |
+| config                                                                            |          1 |         16 |          0 |          4 |         20 |
+| controllers                                                                       |          7 |        670 |         46 |         94 |        810 |
+| middlewares                                                                       |          1 |         28 |          6 |          5 |         39 |
+| models                                                                            |          5 |        719 |         56 |         95 |        870 |
+| routes                                                                            |          7 |        120 |         40 |         54 |        214 |
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                          | language   | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\.env                              | Properties |          2 |          0 |          0 |          2 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\config\db.js                      | JavaScript |         16 |          0 |          4 |         20 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\authController.js     | JavaScript |         29 |          3 |          6 |         38 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\catalogoController.js | JavaScript |         40 |          2 |          7 |         49 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\fletadoController.js  | JavaScript |         44 |          1 |          6 |         51 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\reporteController.js  | JavaScript |         32 |          1 |          5 |         38 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\reservaController.js  | JavaScript |        312 |         26 |         45 |        383 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\stockController.js    | JavaScript |        127 |         11 |         15 |        153 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\controllers\userController.js     | JavaScript |         86 |          2 |         10 |         98 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\firebase-admin-key.json           | JSON       |         13 |          0 |          1 |         14 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\middlewares\authMiddleware.js     | JavaScript |         28 |          6 |          5 |         39 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\fletadoModel.js            | JavaScript |        187 |         26 |         29 |        242 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\pushModel.js               | JavaScript |         25 |          1 |          5 |         31 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\reporteModel.js            | JavaScript |        303 |         13 |         23 |        339 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\stockModel.js              | JavaScript |        125 |         14 |         17 |        156 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\userModel.js               | JavaScript |         79 |          2 |         21 |        102 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\package-lock.json                 | JSON       |      3,847 |          0 |          1 |      3,848 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\package.json                      | JSON       |         25 |          0 |          1 |         26 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\authRoutes.js              | JavaScript |          6 |          2 |          5 |         13 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\catalogoRoutes.js          | JavaScript |          6 |          0 |          3 |          9 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\fletadoRoutes.js           | JavaScript |         13 |          4 |          6 |         23 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reporteRoutes.js           | JavaScript |          7 |          3 |          4 |         14 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reservaRoutes.js           | JavaScript |         20 |          8 |         11 |         39 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\stockRoutes.js             | JavaScript |         25 |         11 |         10 |         46 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\userRoutes.js              | JavaScript |         43 |         12 |         15 |         70 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\server.js                         | JavaScript |         29 |          5 |         11 |         45 |
+| Total                                                                             |            |      5,469 |        153 |        266 |      5,888 |
++-----------------------------------------------------------------------------------+------------+------------+------------+------------+------------+

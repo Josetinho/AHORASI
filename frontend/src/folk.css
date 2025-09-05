@@ -1,0 +1,368 @@
+:root {
+    --text-color:#522a0a;
+    --text-color-secondary:#815f32;
+    --border-radius:12px;
+    --primary-color:#b22312;
+    --primary-color-text:#fffbe7;
+    --accent-yellow:#ffe14d;
+    --accent-green:#219150;
+    --accent-blue:#1850a2;
+    --accent-brown:#8b5c2c;
+    --surface-ground:#fff8ef;
+    --surface-section:#fffbe7;
+    --surface-card:#fffdfa;
+    --surface-overlay:#ffecc4;
+    --surface-border:#f0d8a2;
+    --surface-hover:#ffecc4;
+    --surface-0: #fffbe7;
+    --surface-50: #fff8ef;
+    --surface-100: #fbead1;
+    --surface-200: #e7cba0;
+    --surface-300: #e3b773;
+    --surface-400: #d09a59;
+    --surface-500: #8b5c2c;
+    --surface-600: #754920;
+    --surface-700: #522a0a;
+    --surface-800: #3a1900;
+    --surface-900: #251100;
+    --shadow-1: 0 4px 22px #b2231209;
+    --shadow-card: 0 7px 28px #b2231214;
+    --shadow-table: 0 4px 16px #8b5c2c18;
+    --shadow-elevate: 0 14px 40px #b2231222;
+    /* Folklore color aliases */
+    --folklore-red:#b22312;
+    --folklore-yellow:#ffe14d;
+    --folklore-green:#219150;
+    --folklore-blue:#1850a2;
+    --folklore-brown:#8b5c2c;
+    --folklore-cream:#fff8ef;
+    color-scheme: light;
+}
+
+body {
+    background: linear-gradient(120deg, #ffe6b8 75%, #d46c1b 100%);
+    font-family: 'Merriweather', 'Segoe UI', Arial, sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+    box-sizing: border-box;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 30px 0 30px 0;
+    width: 100vw;
+    background: none;
+}
+
+/* Tarjetas (cards) universales */
+.p-card, .surface-ground, .main-card, .catalogo-card {
+    background: var(--surface-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-card);
+    padding: 2rem 2.2rem;
+    margin-bottom: 22px;
+    width: 100%;
+    max-width: 600px;
+    min-width: 300px;
+}
+
+@media (max-width: 700px) {
+    .p-card, .surface-ground, .main-card, .catalogo-card {
+        padding: 1.4rem 0.8rem;
+        min-width: unset;
+        max-width: 99vw;
+    }
+}
+
+.login-container, .register-container {
+    background: var(--surface-card);
+    padding: 28px 38px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    width: 340px;
+    margin-bottom: 18px;
+    border: 2px solid var(--accent-yellow);
+}
+
+/* Mejora formularios y entradas */
+input, .p-inputtext, .p-password-input, textarea, select {
+    border-radius: 8px !important;
+    border: 1.3px solid var(--surface-border) !important;
+    font-size: 1.08rem;
+    background: #fffbe7 !important;
+    color: var(--text-color) !important;
+    transition: border 0.18s, box-shadow 0.18s;
+}
+
+input:focus, .p-inputtext:focus, textarea:focus, select:focus {
+    outline: none !important;
+    border-color: var(--folklore-red) !important;
+    box-shadow: 0 0 4px var(--folklore-yellow);
+}
+
+label {
+    color: var(--folklore-red);
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: .5px;
+}
+
+.toggle-register-btn {
+    margin-top: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: var(--folklore-red);
+    color: var(--primary-color-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.25s;
+}
+
+.toggle-register-btn:hover {
+    background-color: var(--accent-yellow);
+    color: var(--folklore-red);
+}
+
+.error-message {
+    color: var(--folklore-red);
+    margin-top: 8px;
+}
+.success-message {
+    color: var(--folklore-green);
+    margin-top: 8px;
+}
+
+/* Contenedores principales, más aire */
+.gestion-container, .main-content, .contenedor-principal {
+    background-color: var(--surface-ground);
+    border-radius: 20px;
+    box-shadow: var(--shadow-elevate);
+    padding: 2.3rem 2.7rem;
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 1300px;
+}
+
+@media (max-width: 1000px) {
+    .gestion-container, .main-content, .contenedor-principal {
+        padding: 1.1rem 0.6rem;
+    }
+}
+
+/* Sidebar */
+.sidebar-encargado {
+    width: 245px;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--folklore-blue) 70%, var(--folklore-green) 100%);
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1rem 1rem 1.2rem;
+    box-shadow: 4px 0 14px #b223120a;
+}
+
+.sidebar-header {
+    padding: 1rem 0;
+    text-align: center;
+    border-bottom: 2.5px solid var(--accent-yellow);
+    margin-bottom: 1.2rem;
+}
+.sidebar-header h3 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Oswald', Impact, Arial Black, sans-serif;
+}
+.sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 0;
+    border-top: 1.5px solid var(--accent-yellow);
+}
+
+/* --- Tablas uniformes para TODA la app --- */
+table, .manage-users-table, .p-datatable, .p-datatable-table, .p-datatable-scrollable-table {
+    width: 100% !important;
+    min-width: 990px !important;
+    max-width: 1200px !important;
+    margin: 0 auto 24px auto;
+    background: #fffdfa !important;
+    box-shadow: var(--shadow-table);
+    border-radius: var(--border-radius);
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+th, .manage-users-table th, .p-datatable .p-datatable-thead > tr > th {
+    background: var(--accent-yellow) !important;
+    color: var(--folklore-red) !important;
+    font-weight: bold !important;
+    font-size: 1.13rem !important;
+    border-bottom: 2px solid var(--accent-brown);
+    padding: 0.95rem 0.9rem !important;
+    letter-spacing: .3px;
+}
+td, .manage-users-table td, .p-datatable .p-datatable-tbody > tr > td {
+    background: #fffdfa !important;
+    color: var(--text-color) !important;
+    font-size: 1.06rem !important;
+    padding: 0.9rem 0.8rem !important;
+    border-bottom: 1.2px solid var(--surface-border) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:last-child > td {
+    border-bottom: none !important;
+}
+.p-datatable .p-datatable-tfoot > tr > td {
+    background: var(--accent-yellow) !important;
+    font-weight: 700;
+    color: var(--folklore-red) !important;
+    font-size: 1.11rem;
+}
+
+@media (max-width: 1100px) {
+    table, .manage-users-table, .p-datatable, .p-datatable-table, .p-datatable-scrollable-table {
+        min-width: 650px !important;
+        font-size: 0.97rem;
+    }
+}
+
+@media (max-width: 700px) {
+    table, .manage-users-table, .p-datatable, .p-datatable-table, .p-datatable-scrollable-table {
+        min-width: 340px !important;
+        font-size: 0.89rem;
+        padding: 0;
+    }
+}
+
+/* BOTONES ACCIÓN Y GENERALES */
+.acciones-botones {
+    display: flex;
+    gap: 0.7rem;
+    justify-content: center;
+}
+.boton-accion, .p-button, .p-button-label {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-family: 'Merriweather', 'Segoe UI', Arial, sans-serif;
+    letter-spacing: .5px;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+.boton-accion {
+    min-width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1.2px solid var(--accent-yellow);
+    background: var(--folklore-yellow);
+    color: var(--folklore-red);
+    font-weight: 700;
+    transition: box-shadow 0.18s, background 0.18s;
+}
+.boton-accion:hover, .p-button:hover {
+    background: var(--folklore-red) !important;
+    color: #fff !important;
+    box-shadow: 0 3px 8px #b2231211;
+}
+
+.p-button-success {
+    background: var(--folklore-green) !important;
+    border: none !important;
+}
+.p-button-danger {
+    background: var(--folklore-red) !important;
+    border: none !important;
+}
+.p-button-warning {
+    background: var(--folklore-yellow) !important;
+    color: var(--folklore-red) !important;
+    border: none !important;
+}
+
+/* PrimeReact DataTable uniformidad */
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr > td {
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+/* Inputs en línea */
+.input-en-linea {
+    padding: 0.5rem 0.7rem;
+    border: 1.2px solid #e3b773;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 100%;
+    background: #fffbe7;
+    transition: border 0.18s;
+}
+.input-en-linea:focus {
+    border-color: var(--folklore-red);
+}
+
+.mensaje-vacio, .manage-users-no-data {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--accent-brown);
+    font-style: italic;
+}
+
+.estado-carga {
+    display: flex;
+    justify-content: center;
+    padding: 2.3rem;
+}
+
+.mensaje-error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+}
+
+/* Cabeceras y títulos */
+h1, h2, h3, h4, h5 {
+    font-family: 'Oswald', Impact, Arial Black, sans-serif;
+    color: var(--folklore-red);
+    letter-spacing: 1px;
+    margin-bottom: 1.2rem;
+    font-weight: 900;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-yellow);
+    border-radius: 6px;
+}
+::-webkit-scrollbar {
+    background: #ffecc4;
+    width: 7px;
+}
+
+/* Mejoras visuales para responsive */
+@media (max-width: 600px) {
+    .main-card, .catalogo-card, .p-card, .surface-ground {
+        border-radius: 10px;
+        box-shadow: 0 2px 12px #b2231220;
+        padding: 1.3rem 0.7rem;
+        min-width: unset;
+        max-width: 100vw;
+    }
+    .main-content, .gestion-container, .contenedor-principal {
+        border-radius: 11px;
+        padding: 0.8rem 2vw;
+        margin: 0.5rem 0;
+    }
+}

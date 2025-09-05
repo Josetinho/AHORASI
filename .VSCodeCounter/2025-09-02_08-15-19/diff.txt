@@ -1,0 +1,36 @@
+Date : 2025-09-02 08:15:19
+Directory : d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\services
+Total : 9 files,  -94 codes, -36 comments, -44 blanks, all -174 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| JavaScript |          9 |        -94 |        -36 |        -44 |       -174 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                      | files      | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                         |          9 |        -94 |        -36 |        -44 |       -174 |
+| . (Files)                                                                 |          2 |         26 |          4 |         10 |         40 |
+| ..                                                                        |          7 |       -120 |        -40 |        -54 |       -214 |
+| ..\routes                                                                 |          7 |       -120 |        -40 |        -54 |       -214 |
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                  | language   | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\authRoutes.js      | JavaScript |         -6 |         -2 |         -5 |        -13 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\catalogoRoutes.js  | JavaScript |         -6 |          0 |         -3 |         -9 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\fletadoRoutes.js   | JavaScript |        -13 |         -4 |         -6 |        -23 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reporteRoutes.js   | JavaScript |         -7 |         -3 |         -4 |        -14 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reservaRoutes.js   | JavaScript |        -20 |         -8 |        -11 |        -39 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\stockRoutes.js     | JavaScript |        -25 |        -11 |        -10 |        -46 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\userRoutes.js      | JavaScript |        -43 |        -12 |        -15 |        -70 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\services\firebaseAdmin.js | JavaScript |          8 |          2 |          4 |         14 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\services\pushService.js   | JavaScript |         18 |          2 |          6 |         26 |
+| Total                                                                     |            |        -94 |        -36 |        -44 |       -174 |
++---------------------------------------------------------------------------+------------+------------+------------+------------+------------+

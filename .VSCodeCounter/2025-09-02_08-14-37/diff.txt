@@ -1,0 +1,39 @@
+Date : 2025-09-02 08:14:37
+Directory : d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes
+Total : 12 files,  -599 codes, -16 comments, -41 blanks, all -656 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| JavaScript |         12 |       -599 |        -16 |        -41 |       -656 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                     | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                        |         12 |       -599 |        -16 |        -41 |       -656 |
+| . (Files)                                                                |          7 |        120 |         40 |         54 |        214 |
+| ..                                                                       |          5 |       -719 |        -56 |        -95 |       -870 |
+| ..\models                                                                |          5 |       -719 |        -56 |        -95 |       -870 |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                 | language   | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\fletadoModel.js   | JavaScript |       -187 |        -26 |        -29 |       -242 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\pushModel.js      | JavaScript |        -25 |         -1 |         -5 |        -31 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\reporteModel.js   | JavaScript |       -303 |        -13 |        -23 |       -339 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\stockModel.js     | JavaScript |       -125 |        -14 |        -17 |       -156 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\models\userModel.js      | JavaScript |        -79 |         -2 |        -21 |       -102 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\authRoutes.js     | JavaScript |          6 |          2 |          5 |         13 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\catalogoRoutes.js | JavaScript |          6 |          0 |          3 |          9 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\fletadoRoutes.js  | JavaScript |         13 |          4 |          6 |         23 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reporteRoutes.js  | JavaScript |          7 |          3 |          4 |         14 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\reservaRoutes.js  | JavaScript |         20 |          8 |         11 |         39 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\stockRoutes.js    | JavaScript |         25 |         11 |         10 |         46 |
+| d:\EMI_GETION_I-2025\MARCO PRACTICO\PDG\backend\routes\userRoutes.js     | JavaScript |         43 |         12 |         15 |         70 |
+| Total                                                                    |            |       -599 |        -16 |        -41 |       -656 |
++--------------------------------------------------------------------------+------------+------------+------------+------------+------------+

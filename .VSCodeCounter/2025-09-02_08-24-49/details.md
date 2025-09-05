@@ -1,0 +1,65 @@
+# Details
+
+Date : 2025-09-02 08:24:49
+
+Directory d:\\EMI_GETION_I-2025\\MARCO PRACTICO\\PDG\\frontend
+
+Total : 50 files,  30166 codes, 159 comments, 602 blanks, all 30927 lines
+
+[Summary](results.md) / Details / [Diff Summary](diff.md) / [Diff Details](diff-details.md)
+
+## Files
+| filename | language | code | comment | blank | total |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| [frontend/README.md](/frontend/README.md) | Markdown | 38 | 0 | 33 | 71 |
+| [frontend/package-lock.json](/frontend/package-lock.json) | JSON | 24,659 | 0 | 1 | 24,660 |
+| [frontend/package.json](/frontend/package.json) | JSON | 61 | 0 | 1 | 62 |
+| [frontend/public/index.html](/frontend/public/index.html) | HTML | 22 | 3 | 6 | 31 |
+| [frontend/public/manifest.json](/frontend/public/manifest.json) | JSON | 35 | 0 | 1 | 36 |
+| [frontend/public/models/suit.js](/frontend/public/models/suit.js) | JavaScript | 52 | 9 | 9 | 70 |
+| [frontend/public/offline.html](/frontend/public/offline.html) | HTML | 19 | 0 | 1 | 20 |
+| [frontend/public/sw\_old.js](/frontend/public/sw_old.js) | JavaScript | 11 | 7 | 5 | 23 |
+| [frontend/src/App.css](/frontend/src/App.css) | PostCSS | 328 | 11 | 29 | 368 |
+| [frontend/src/App.js](/frontend/src/App.js) | JavaScript | 72 | 3 | 12 | 87 |
+| [frontend/src/App.test.js](/frontend/src/App.test.js) | JavaScript | 7 | 0 | 2 | 9 |
+| [frontend/src/components/AdminDashboard.js](/frontend/src/components/AdminDashboard.js) | JavaScript | 14 | 0 | 3 | 17 |
+| [frontend/src/components/CatalogoCliente.js](/frontend/src/components/CatalogoCliente.js) | JavaScript | 841 | 12 | 59 | 912 |
+| [frontend/src/components/CatalogoGridAdmin.js](/frontend/src/components/CatalogoGridAdmin.js) | JavaScript | 273 | 1 | 13 | 287 |
+| [frontend/src/components/Gestion.js](/frontend/src/components/Gestion.js) | JavaScript | 14 | 0 | 3 | 17 |
+| [frontend/src/components/GestionClientes.js](/frontend/src/components/GestionClientes.js) | JavaScript | 174 | 5 | 17 | 196 |
+| [frontend/src/components/GestionFletados.js](/frontend/src/components/GestionFletados.js) | JavaScript | 503 | 9 | 43 | 555 |
+| [frontend/src/components/GestionReservasAdmin.js](/frontend/src/components/GestionReservasAdmin.js) | JavaScript | 255 | 4 | 22 | 281 |
+| [frontend/src/components/InstallButton.js](/frontend/src/components/InstallButton.js) | JavaScript | 31 | 4 | 6 | 41 |
+| [frontend/src/components/ManageStock.js](/frontend/src/components/ManageStock.js) | JavaScript | 266 | 14 | 30 | 310 |
+| [frontend/src/components/ManageUsers.js](/frontend/src/components/ManageUsers.js) | JavaScript | 270 | 4 | 22 | 296 |
+| [frontend/src/components/MisReservas.js](/frontend/src/components/MisReservas.js) | JavaScript | 99 | 0 | 10 | 109 |
+| [frontend/src/components/ModelViewer.js](/frontend/src/components/ModelViewer.js) | JavaScript | 52 | 4 | 4 | 60 |
+| [frontend/src/components/PWAStatus.js](/frontend/src/components/PWAStatus.js) | JavaScript | 20 | 0 | 6 | 26 |
+| [frontend/src/components/PrivateRoute.js](/frontend/src/components/PrivateRoute.js) | JavaScript | 14 | 0 | 6 | 20 |
+| [frontend/src/components/PushClient.js](/frontend/src/components/PushClient.js) | JavaScript | 49 | 6 | 13 | 68 |
+| [frontend/src/components/RankingTrajes.js](/frontend/src/components/RankingTrajes.js) | JavaScript | 137 | 0 | 14 | 151 |
+| [frontend/src/components/RegisterUser.js](/frontend/src/components/RegisterUser.js) | JavaScript | 69 | 0 | 17 | 86 |
+| [frontend/src/components/ReporteFletados.js](/frontend/src/components/ReporteFletados.js) | JavaScript | 63 | 0 | 9 | 72 |
+| [frontend/src/components/ReporteIngresos.js](/frontend/src/components/ReporteIngresos.js) | JavaScript | 180 | 1 | 19 | 200 |
+| [frontend/src/components/Reports.js](/frontend/src/components/Reports.js) | JavaScript | 34 | 0 | 4 | 38 |
+| [frontend/src/components/Sidebar.js](/frontend/src/components/Sidebar.js) | JavaScript | 59 | 3 | 7 | 69 |
+| [frontend/src/components/SidebarEncargado.js](/frontend/src/components/SidebarEncargado.js) | JavaScript | 94 | 0 | 10 | 104 |
+| [frontend/src/components/Suit3DViewer.js](/frontend/src/components/Suit3DViewer.js) | JavaScript | 139 | 10 | 24 | 173 |
+| [frontend/src/components/login.js](/frontend/src/components/login.js) | JavaScript | 171 | 1 | 7 | 179 |
+| [frontend/src/components/register.js](/frontend/src/components/register.js) | JavaScript | 199 | 1 | 10 | 210 |
+| [frontend/src/context/authContext.js](/frontend/src/context/authContext.js) | JavaScript | 40 | 0 | 9 | 49 |
+| [frontend/src/firebase.js](/frontend/src/firebase.js) | JavaScript | 25 | 2 | 9 | 36 |
+| [frontend/src/folk.css](/frontend/src/folk.css) | PostCSS | 327 | 11 | 31 | 369 |
+| [frontend/src/folklore.css](/frontend/src/folklore.css) | PostCSS | 281 | 9 | 35 | 325 |
+| [frontend/src/index.css](/frontend/src/index.css) | PostCSS | 3 | 1 | 4 | 8 |
+| [frontend/src/index.js](/frontend/src/index.js) | JavaScript | 12 | 3 | 5 | 20 |
+| [frontend/src/install-fab.css](/frontend/src/install-fab.css) | PostCSS | 6 | 0 | 1 | 7 |
+| [frontend/src/logo.svg](/frontend/src/logo.svg) | XML | 1 | 0 | 0 | 1 |
+| [frontend/src/registerSW.js](/frontend/src/registerSW.js) | JavaScript | 12 | 1 | 4 | 17 |
+| [frontend/src/reportWebVitals.js](/frontend/src/reportWebVitals.js) | JavaScript | 12 | 0 | 2 | 14 |
+| [frontend/src/services/authService.js](/frontend/src/services/authService.js) | JavaScript | 17 | 0 | 3 | 20 |
+| [frontend/src/setupTests.js](/frontend/src/setupTests.js) | JavaScript | 1 | 4 | 1 | 6 |
+| [frontend/src/sw-src.js](/frontend/src/sw-src.js) | JavaScript | 96 | 15 | 19 | 130 |
+| [frontend/workbox-config.js](/frontend/workbox-config.js) | JavaScript | 9 | 1 | 1 | 11 |
+
+[Summary](results.md) / Details / [Diff Summary](diff.md) / [Diff Details](diff-details.md)
