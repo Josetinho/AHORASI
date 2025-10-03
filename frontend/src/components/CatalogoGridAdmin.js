@@ -6,32 +6,75 @@ const API_BASE = 'http://localhost:5000/api';
 
 const SLIDER_INTERVAL = 4000;
 
-// Agrupa los trajes por nombre y prepara array de imágenes
+// Agrupa los trajes por nombre y prepara arrays + conteos por talla y color
 function agruparTrajesPorNombre(trajes) {
   const mapa = {};
   for (const traje of trajes) {
     if (!mapa[traje.nombre]) mapa[traje.nombre] = [];
     mapa[traje.nombre].push(traje);
   }
-  return Object.entries(mapa).map(([nombre, variantes]) => ({
-    nombre,
-    total: variantes.reduce((sum, t) => sum + t.cantidad_disponible, 0),
-    variantes,
-    imagenes: variantes.reduce((arr, v) => {
-      if (v.imagenes && v.imagenes.length) arr.push(...v.imagenes);
+
+  // mismo orden usado en CatalogoCliente.js
+  const ORDEN_TALLAS = ['S', 'M', 'L', 'XL', '14', '12', '10', '8', '6', '4'];
+
+  return Object.entries(mapa).map(([nombre, variantes]) => {
+    // total disponible (ya viene descontado por reservas pendientes desde backend)
+    const total = variantes.reduce((sum, t) => sum + Number(t.cantidad_disponible || 0), 0);
+
+    // imágenes (compatibles con imagenes[] o imagen)
+    const imagenes = variantes.reduce((arr, v) => {
+      if (Array.isArray(v.imagenes) && v.imagenes.length) arr.push(...v.imagenes);
       else if (v.imagen) arr.push(v.imagen);
       return arr;
-    }, []),
-    descripcion: variantes[0]?.descripcion,
-    prendas: variantes.reduce((all, v) => {
+    }, []);
+
+    // prendas únicas
+    const prendas = variantes.reduce((all, v) => {
       if (Array.isArray(v.prendas)) {
         v.prendas.forEach(p => {
           if (!all.some(a => a.prenda_id === p.prenda_id)) all.push(p);
         });
       }
       return all;
-    }, [])
-  }));
+    }, []);
+
+    // ---- NUEVO: stock por talla y por color (como en CatalogoCliente.js)
+    // tallas presentes (en el orden definido)
+    const tallas = ORDEN_TALLAS.filter(t => variantes.some(v => v.talla === t));
+
+    // stock por talla
+    const stockPorTalla = {};
+    tallas.forEach(t => {
+      stockPorTalla[t] = variantes
+        .filter(v => v.talla === t)
+        .reduce((s, v) => s + Number(v.cantidad_disponible || 0), 0);
+    });
+
+    // stock por color
+    const stockPorColor = {};
+    variantes.forEach(v => {
+      const c = (v.color || '').trim();
+      if (!c) return;
+      stockPorColor[c] = (stockPorColor[c] || 0) + Number(v.cantidad_disponible || 0);
+    });
+    const colores = Object.entries(stockPorColor)
+      .filter(([, cant]) => Number(cant) > 0)
+      .map(([c]) => c);
+
+    return {
+      nombre,
+      total,
+      variantes,
+      imagenes,
+      descripcion: variantes[0]?.descripcion,
+      prendas,
+      // para coincidir con la UI del cliente:
+      tallas,
+      colores,
+      stockPorTalla,
+      stockPorColor,
+    };
+  });
 }
 
 const CatalogoGridAdmin = () => {
@@ -42,6 +85,13 @@ const CatalogoGridAdmin = () => {
 
   useEffect(() => {
     fetchCatalogo();
+
+    // refresca cuando la pestaña vuelve visible (previsualización “en vivo”)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') fetchCatalogo();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
 
   useEffect(() => {
@@ -68,7 +118,7 @@ const CatalogoGridAdmin = () => {
       setTrajes(data);
       setGrupos(agruparTrajesPorNombre(data));
     } catch {
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'No se pudo cargar el catálogo' });
+      toast.current?.show?.({ severity: 'error', summary: 'Error', detail: 'No se pudo cargar el catálogo' });
     }
   };
 
@@ -104,12 +154,13 @@ const CatalogoGridAdmin = () => {
                   src={grupo.imagenes[sliderIndex[grupo.nombre] || 0]}
                   alt={grupo.nombre}
                   style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "18px" }}
-                  onError={e => { e.target.src = "https://via.placeholder.com/400x250?text=Sin+imagen" }}
+                  onError={e => { e.currentTarget.src = "https://via.placeholder.com/400x250?text=Sin+imagen" }}
                 />
               ) : (
                 <div className="img-placeholder-admin">Sin imagen</div>
               )}
             </div>
+
             {/* Dots de slider */}
             {grupo.imagenes && grupo.imagenes.length > 1 && (
               <div className="slider-dots-admin">
@@ -125,6 +176,7 @@ const CatalogoGridAdmin = () => {
                 )}
               </div>
             )}
+
             {/* Info */}
             <div className="card-title-admin">{grupo.nombre}</div>
             <div className="card-desc-admin">
@@ -135,25 +187,39 @@ const CatalogoGridAdmin = () => {
                 <b>Prendas:</b> {grupo.prendas.map(p => p.nombre_prenda).join(', ')}
               </div>
             )}
+
             <div className="card-detail-admin">
               <b>Total en stock:</b> <span>{grupo.total}</span>
             </div>
+
+            {/* Tallas con cantidad (como en CatalogoCliente.js) */}
             <div className="card-detail-admin">
               <b>Tallas:</b>
-              {[...new Set(grupo.variantes.map(v => v.talla))]
-                .filter(Boolean)
-                .map(t => (
-                  <span key={t} className="tag-chip-admin">{t}</span>
-                ))}
+              {grupo.tallas && grupo.tallas.length > 0 ? (
+                grupo.tallas.map(t => (
+                  <span key={t} className="tag-chip-admin">
+                    {t} ({grupo.stockPorTalla?.[t] ?? 0})
+                  </span>
+                ))
+              ) : (
+                <span style={{ marginLeft: 6, opacity: 0.7 }}>—</span>
+              )}
             </div>
+
+            {/* Colores con cantidad (como en CatalogoCliente.js) */}
             <div className="card-detail-admin">
               <b>Colores:</b>
-              {[...new Set(grupo.variantes.map(v => v.color))]
-                .filter(Boolean)
-                .map(c => (
-                  <span key={c} className="tag-chip-color-admin">{c}</span>
-                ))}
+              {grupo.colores && grupo.colores.length > 0 ? (
+                grupo.colores.map(c => (
+                  <span key={c} className="tag-chip-color-admin">
+                    {c} ({grupo.stockPorColor?.[c] ?? 0})
+                  </span>
+                ))
+              ) : (
+                <span style={{ marginLeft: 6, opacity: 0.7 }}>—</span>
+              )}
             </div>
+
             <div className="card-detail-admin">
               <b>Precio:</b> Bs. <span>{grupo.variantes[0]?.precio ?? '-'}</span>
             </div>
@@ -249,7 +315,7 @@ const CatalogoGridAdmin = () => {
         }
         .tag-chip-admin {
           display: inline-block;
-          margin: 0 7px 3px 0;
+          margin: 0 7px 3px 6px;
           padding: 2.5px 15px;
           border-radius: 11px;
           background: #fbe5bb;
@@ -260,7 +326,7 @@ const CatalogoGridAdmin = () => {
         }
         .tag-chip-color-admin {
           display: inline-block;
-          margin: 0 7px 3px 0;
+          margin: 0 7px 3px 6px;
           padding: 2.5px 13px;
           border-radius: 11px;
           background: #e7e7fa;

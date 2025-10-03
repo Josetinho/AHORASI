@@ -3,8 +3,8 @@ const { reporteFletados, rankingTrajes, reporteIngresos } = require("../models/r
 
 const getReporteFletados = async (req, res) => {
   try {
-    const { desde, hasta, estado, usuario_id, traje_id } = req.query;
-    const data = await reporteFletados({ desde, hasta, estado, usuario_id, traje_id });
+    const { desde, hasta, estado, usuario_id, traje_id, con_multa } = req.query; // <-- NUEVO con_multa
+    const data = await reporteFletados({ desde, hasta, estado, usuario_id, traje_id, con_multa });
     res.json(data);
   } catch (e) {
     console.error(e);
